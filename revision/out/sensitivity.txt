@@ -2,5 +2,15 @@ main: N=1354, J_ln b1500 -0.448, J_lnS b1500 +0.282, J_ln b3000 -0.408, J_lnS b3
 top: N=1354, J_ln b1500 -0.448, J_lnS b1500 +0.283, J_ln b3000 -0.408, J_lnS b3000 +0.319
 cov: N=1354, J_ln b1500 -0.437, J_lnS b1500 +0.281, J_ln b3000 -0.397, J_lnS b3000 +0.317
 all: N=1370, J_ln b1500 -0.453, J_lnS b1500 +0.283, J_ln b3000 -0.414, J_lnS b3000 +0.319
-largest change from main: top 0.001, cov 0.011, all 0.006
+snr: N=1354, J_ln b1500 -0.177, J_lnS b1500 +0.038, J_ln b3000 -0.193, J_lnS b3000 -0.029
+sigma: N=1351, J_ln b1500 -0.438, J_lnS b1500 +0.266, J_ln b3000 -0.399, J_lnS b3000 +0.301
+largest change from main: top 0.001, cov 0.011, all 0.006, snr 0.347, sigma 0.017
 head motion vs age (b=1500 sessions): r = +0.131, n = 1354
+
+Signal-to-noise ratio, corona radiata. x = ln SNR (b = 0 signal over the SH-residual noise SD at b = 1500). Partial r with age, sex-adjusted, then also adjusted for x.
+  b=1500: J_ln -0.448 -> -0.177, J_lnS +0.282 -> +0.038, FA -0.518 -> -0.265, MD +0.690 -> +0.350
+  b=3000: J_ln -0.408 -> -0.193, J_lnS +0.318 -> -0.029, FA -0.444 -> -0.266, MD +0.688 -> +0.337
+  r with age, sex-adjusted (1351 sessions with S0 and sigma): ln SNR +0.645, ln S0 +0.612, ln sigma +0.170
+  ln sigma alone as a covariate, change from the same sessions without it: J_ln b1500 +0.008, J_lnS b1500 -0.017, J_ln b3000 +0.007, J_lnS b3000 -0.019
+  shell difference of J_ln (b3000 - b1500), r with age: +0.499, with ln SNR +0.089 (n = 1354)
+  excess over each primary noise-floor null, r with ln SNR adjusted for sex and age: TaNc +0.410, TaNvc +0.280, DaNc +0.157, DaNvc -0.011

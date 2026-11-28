@@ -1,4 +1,4 @@
-Corona radiata. GAM of each gap on age (sex-adjusted): edf and p of s(age), and the GLRT against a linear age term, with its p from a parametric bootstrap (2000 data sets simulated from the linear fit) and, for reference, from chi-squared. Then sex-adjusted slopes in %/y of the decomposition by age band
+Corona radiata. GAM of each gap on age (sex-adjusted): edf and p of s(age), and the GLRT against a linear age term, with its p from a residual bootstrap (2000 data sets simulated from the linear fit) and, for reference, from chi-squared. Then sex-adjusted slopes in %/y of the decomposition by age band
 b=1500 J_ln : edf 2.32, s(age) p=0.0e+00, GLRT statistic 8.48, bootstrap p=0.0195 (38 of 2000 simulated statistics as large), chi-squared p=1.2e-02, AIC gain over linear 5.8
 b=1500 J_lnS: edf 3.47, s(age) p=0.0e+00, GLRT statistic 54.61, bootstrap p=0.0005 (0 of 2000 simulated statistics as large), chi-squared p=1.8e-11, AIC gain over linear 49.7
 b=1500: signal gap lowest at age 53.5

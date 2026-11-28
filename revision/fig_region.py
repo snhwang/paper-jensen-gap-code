@@ -4,7 +4,7 @@ Figure 6: why the two gaps change with age in opposite directions. The age slope
 of ln J_lnS is split into the tensor-model terms 2 ln(b ADC_1) and ln J_ln.
 Figure 7: (a) dependence on b, (b) lifespan course in the corona radiata: means in
 age bins (36-39, 40-44, ..., 85-90), GAM curves (mssm, REML) with pointwise 95% intervals and the
-linear fits they are tested against (GLRT, p from a parametric bootstrap; this step
+linear fits they are tested against (GLRT, p from a residual bootstrap; this step
 takes several minutes),
 (c, d) within-person change,
 with the rates of longitudinal.py. The GAM tests and the course over age of the
@@ -85,7 +85,7 @@ def gam_age(s, col):
     model, the edf and Wood (2013) p-value of s(age), and the test against the linear
     model. Ignoring uncertainty in the smoothing parameter makes the GLRT's chi-squared
     p-value too small, and correcting for it makes it too large (Krause et al. 2025,
-    footnote 12). Its p-value is therefore taken from a parametric bootstrap instead:
+    footnote 12). Its p-value is therefore taken from a residual bootstrap instead:
     N_BOOT data sets are simulated from the linear fit by resampling its residuals, and
     p = (1 + number of simulated statistics >= the observed one) / (1 + N_BOOT)."""
     d = pd.DataFrame(dict(y=100 * (s[col].values / s[col].mean() - 1), age=s.age.values.astype(float),
@@ -118,7 +118,7 @@ GRID = np.arange(36, 90.01, 0.5)
 BANDS = ((36, 55), (55, 70), (70, 91))
 GAMS = {}
 shape = ["Corona radiata. GAM of each gap on age (sex-adjusted): edf and p of s(age), and the GLRT "
-         f"against a linear age term, with its p from a parametric bootstrap ({N_BOOT} data sets "
+         f"against a linear age term, with its p from a residual bootstrap ({N_BOOT} data sets "
          "simulated from the linear fit) and, for reference, from chi-squared. Then sex-adjusted "
          "slopes in %/y of the decomposition by age band"]
 for b in (1500, 3000):
