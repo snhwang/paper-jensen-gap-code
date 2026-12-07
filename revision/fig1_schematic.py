@@ -49,8 +49,8 @@ ax = panel(axs[0], D, np.linspace(0.22, 1.95, 200), np.log, adc1, np.log(D).mean
            r"directional ADC $D_i$ ($10^{-3}\,\mathrm{mm^2/s}$)", r"$\ln D$",
            "(a) Diffusivity gap",
            ([0.3, adc0, adc1, 1.7], ["0.3", f"{adc0:.2f}", "1.0", "1.7"]))
-ax.text(adc1 - 0.04, np.log(adc1) + 0.12, r"$\ln\mathrm{ADC}_1$", ha="right", fontsize=7.5)
-ax.text(adc1 + 0.04, np.log(D).mean() - 0.14, r"$\ln\mathrm{ADC}_0=\langle\ln D\rangle$",
+ax.text(adc1 - 0.04, np.log(adc1) + 0.12, r"$\ln\mathrm{ADC}$", ha="right", fontsize=7.5)
+ax.text(adc1 + 0.04, np.log(D).mean() - 0.14, r"$\ln\mathrm{PM}_0=\langle\ln D\rangle$",
         color=BLUE, fontsize=7.5)
 ax.plot([adc0, adc0, adc1], [-1.45, np.log(D).mean(), np.log(D).mean()], color=MUTED,
         lw=0.6, ls=":")
@@ -70,7 +70,7 @@ ax = panel(axs[1], S, np.linspace(0.05, 0.75, 200), np.log, ms, np.log(S).mean()
            ([S[1], ms, S[0]], [f"{S[1]:.2f}", f"{ms:.2f}", f"{S[0]:.2f}"]))
 ax.text(ms - 0.015, np.log(ms) + 0.18, r"$\ln\langle S'\rangle=-b\,D_{\mathrm{SM}}$",
         ha="right", fontsize=7.5)
-ax.text(ms + 0.02, np.log(S).mean() - 0.22, r"$\langle\ln S'\rangle=-b\,\mathrm{ADC}_1$",
+ax.text(ms + 0.02, np.log(S).mean() - 0.22, r"$\langle\ln S'\rangle=-b\,\mathrm{ADC}$",
         color=BLUE, fontsize=7.5)
 ax.text(S[1] + 0.02, np.log(S[1]) - 0.05, "along fibres", color=BLUE, fontsize=7, va="top")
 ax.text(S[0] - 0.01, np.log(S[0]) + 0.15, "across fibres", color=BLUE, fontsize=7, ha="right")

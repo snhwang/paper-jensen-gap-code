@@ -1,7 +1,7 @@
 """Figures 6 and 7 of the revision (region level).
 
 Figure 6: why the two gaps change with age in opposite directions. The age slope
-of ln J_lnS is split into the tensor-model terms 2 ln(b ADC_1) and ln J_ln.
+of ln J_lnS is split into the tensor-model terms 2 ln(b ADC) and ln J_ln.
 Figure 7: (a) dependence on b, (b) lifespan course in the corona radiata: means in
 age bins (36-39, 40-44, ..., 85-90), GAM curves (mssm, REML) with pointwise 95% intervals and the
 linear fits they are tested against (GLRT, p from a residual bootstrap; this step
@@ -148,7 +148,7 @@ gs = fig.add_gridspec(1, 2, width_ratios=[1.55, 1])
 ax = fig.add_subplot(gs[0])
 d = D[D.shell == 1500].sort_values("obs")
 y = np.arange(len(d))
-ax.barh(y, d.md, height=0.62, color=ORANGE, label=r"MD term, $2\,\ln(b\,\mathrm{ADC}_1)$")
+ax.barh(y, d.md, height=0.62, color=ORANGE, label=r"MD term, $2\,\ln(b\,\mathrm{ADC})$")
 ax.barh(y, d.aniso, height=0.62, color=BLUE, label=r"anisotropy term, $\ln J_{\ln}$")
 ax.scatter(d.pred, y, marker="D", s=14, facecolor="white", edgecolor=INK, lw=0.8,
            zorder=3, label="sum of the two terms")

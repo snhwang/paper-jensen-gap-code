@@ -1,6 +1,6 @@
 """Figure 3: directional summaries, FA and the two gaps in the example participant.
 
-Panels (a)-(c) show ADC_1, ADC_0 and D_SM on one grey/white-matter window in
+Panels (a)-(c) show the ADC, PM_0 (geometric mean) and D_SM on one grey/white-matter window in
 which cerebrospinal fluid saturates. Panels (d)-(f) show FA, the
 diffusivity gap and the signal gap.
 
@@ -70,8 +70,8 @@ fig, axs = plt.subplots(2, 3, figsize=(6.9, 5.0), constrained_layout=True)
 grey = cmap_bad("gray")
 gapc = cmap_bad("viridis")
 for ax, k, t in zip(axs[0], ("ADC_1", "ADC_0", "D_SM"),
-                    (r"(a) $\mathrm{ADC}_1$, trace ADC",
-                     r"(b) $\mathrm{ADC}_0$, geometric mean",
+                    (r"(a) $\mathrm{ADC}$, arithmetic mean",
+                     r"(b) $\mathrm{PM}_0$, geometric mean",
                      r"(c) $D_{\mathrm{SM}}$, spherical mean")):
     im = show(ax, 1e3 * m[k], grey, *ADC_WIN, t)
 cbar(fig, axs[0, 2], im, r"$10^{-3}\,\mathrm{mm^2/s}$")
