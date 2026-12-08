@@ -1,13 +1,14 @@
-# Code for "The Jensen Gaps of Directional Diffusion"
+# Code for "The Jensen Gaps: A Unifying View of ADC, Anisotropy, and Gaussianity"
 
-Analysis and figure-generation code for *The Jensen Gaps of Directional
-Diffusion: Model-Free Microstructural White Matter Markers of Aging*.
+Analysis and figure-generation code for *The Jensen Gaps: A Unifying View of
+ADC, Anisotropy, and Gaussianity*. It was first submitted as *The Jensen Gaps of
+Directional Diffusion: Model-Free Microstructural White Matter Markers of Aging*.
 
 The logarithmic Jensen gap measures directional diffusion nonuniformity in two
-domains — the diffusivity-domain gap `J_ln = ln(ADC_1/ADC_0)` (arithmetic vs
-geometric mean of the per-direction diffusivities) and the signal-domain gap
-`J_ln^S = ln<S'> - <ln S'>` — directly from a multi-direction acquisition, with
-no tensor fit. This repository contains every script used to compute the gaps
+domains, directly from a multi-direction acquisition, with no tensor fit. The
+diffusivity-domain gap is `J_ln = ln(ADC/PM_0)`, the log ratio of the arithmetic
+mean of the per-direction diffusivities (the trace ADC) to their geometric mean.
+The signal-domain gap is `J_ln^S = ln<S'> - <ln S'>`. This repository contains every script used to compute the gaps
 and produce the figures and reported statistics, starting from the public HCP-A
 data.
 
@@ -108,7 +109,8 @@ python gap_computation/batch_gaps_hcp.py              # -> HCP/cr_gaps_long.csv
 python gap_computation/gap_voxel_maps.py <session> <bval>   # -> per-session voxel maps (Fig 1)
 ```
 `batch_gaps_hcp.py` forms `D_i = -(1/b) ln(S_i/S_0)` per direction, computes the
-Holder means (`ADC_0,1,2,...` and `M*_S`) and the Jensen gaps in both domains,
+Holder means (columns `ADC_0,1,2,...` and `M*_S`, which the revised paper writes
+PM_0, PM_1 = ADC, PM_2, ...) and the Jensen gaps in both domains,
 and averages over the 16 JHU ROIs into `cr_gaps_long.csv` (one row per
 session x shell x ROI) — the table every figure/stat script reads.
 `gap_voxel_maps.py` writes the same quantities as voxelwise NIfTI maps for one

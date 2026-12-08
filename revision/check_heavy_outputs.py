@@ -12,8 +12,8 @@ given. Two modes:
   python check_heavy_outputs.py --paper ROOT
       Full check after a complete rerun (run_all.py --heavy), for example of
       the public copy of this code against the paper's own outputs. ROOT is
-      the paper's source tree, with figures/, figures_supp/, tables_supp/ and
-      revision/analysis/out/. Compares every session and region of the slow
+      the paper's source tree, with manuscript/figures/, figures_supp/ and
+      tables_supp/, and analysis/out/. Compares every session and region of the slow
       outputs and motion.csv and every value of the group-level tables
       (GROUP_TABLES), and requires the text summaries (out/*.txt), the
       supplementary tables and the figure PDFs to have identical content.
@@ -154,16 +154,16 @@ def same_values(new_dir, old_dir, names, label):
 
 
 def full(root):
-    paper_out = root / "revision" / "analysis" / "out"
+    paper_out = root / "analysis" / "out"
     worst = 0.0
     for name, keys in {**FILES, "motion.csv": ["Subject_ID"]}.items():
         worst = max(worst, compare(pd.read_csv(paper_out / name), pd.read_csv(OUT / name),
                                    keys, f"{name:22s} all sessions"))
     worst = max(worst, same_values(OUT, paper_out, GROUP_TABLES, "group-level tables"),
                 same_content(OUT, paper_out, "*.txt", "text summaries"),
-                same_content(TABLES, root / "tables_supp", "*.tex", "supplementary tables"),
-                same_content(FIGS, root / "figures", "*.pdf", "figures"),
-                same_content(SUPP_FIGS, root / "figures_supp", "*.pdf", "supplementary figures"))
+                same_content(TABLES, root / "manuscript" / "tables_supp", "*.tex", "supplementary tables"),
+                same_content(FIGS, root / "manuscript" / "figures", "*.pdf", "figures"),
+                same_content(SUPP_FIGS, root / "manuscript" / "figures_supp", "*.pdf", "supplementary figures"))
     return worst
 
 
